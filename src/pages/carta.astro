@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CartaSidebar from '../components/CartaSidebar.astro';
+import CartaContent from '../components/CartaContent.astro';
+---
+
+<Layout title="Misión - Nuestra Carta">
+  <div class="flex w-full min-h-screen bg-bg-primary" transition:name="main-content" transition:animate="slide">
+    <CartaSidebar />
+    <main class="flex-1 overflow-y-auto">
+      <CartaContent />
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-bg-primary px-5 pb-5 pt-3 z-50">
+    <div class="flex items-center rounded-[36px] border border-border h-[62px] p-1">
+      <a href="/carta" class="flex flex-col items-center justify-center gap-1 flex-1 h-full bg-gold rounded-[26px]">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span class="font-body text-[10px] font-medium text-bg-primary">Carta</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-1 flex-1 h-full rounded-[26px]">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#848484" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+        <span class="font-body text-[10px] text-text-secondary">Buscar</span>
+      </a>
+      <a href="/#reservas" class="flex flex-col items-center justify-center gap-1 flex-1 h-full rounded-[26px]">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#848484" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        <span class="font-body text-[10px] text-text-secondary">Reservar</span>
+      </a>
+      <a href="/#contacto" class="flex flex-col items-center justify-center gap-1 flex-1 h-full rounded-[26px]">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#848484" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg>
+        <span class="font-body text-[10px] text-text-secondary">Info</span>
+      </a>
+    </div>
+  </nav>
+</Layout>
