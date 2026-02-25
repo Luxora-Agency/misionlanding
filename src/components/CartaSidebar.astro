@@ -1,0 +1,94 @@
+---
+interface Props {
+  activeCategory?: string;
+}
+
+const { activeCategory = "Entradas Frías" } = Astro.props;
+
+const categorias = [
+  { label: "CATEGORÍAS", items: [
+    "Entradas Frías", "Entradas Calientes", "Tiraditos", "Ceviches",
+    "Makis Clásicos", "Makis Especiales", "Nigiri & Sashimi", "Gyozas",
+    "Tempuras", "Sopas", "Ensaladas", "Robata & Parrilla",
+    "Pescados", "Carnes", "Arroz & Fideos", "Acompañamientos",
+    "Para Compartir", "Menú Infantil"
+  ]},
+  { label: "DULCE & BEBIDAS", items: [
+    "Postres", "Cócteles Nikkei", "Vinos & Sake", "Bebidas"
+  ]}
+];
+---
+
+<aside class="hidden lg:flex flex-col w-[280px] shrink-0 bg-bg-primary border-r border-border px-7 py-10 gap-1 sticky top-0 h-screen overflow-y-auto sidebar-animate">
+  <!-- Logo -->
+  <div class="flex flex-col items-center gap-2 pb-6 w-full sidebar-logo">
+    <a href="/" class="font-heading text-[28px] font-semibold text-gold tracking-[3px] hover:text-gold-light transition-colors">MISIÓN</a>
+    <span class="font-body text-[10px] font-medium text-text-secondary tracking-[3px]">NUESTRA CARTA</span>
+  </div>
+
+  <div class="w-full h-px bg-border"></div>
+  <div class="h-5"></div>
+
+  {categorias.map((group, gi) => (
+    <>
+      <span class="font-body text-[10px] font-medium text-text-tertiary tracking-[3px] mb-2 sidebar-item" style={`--delay: ${gi * 0.3}s`}>
+        {group.label}
+      </span>
+
+      {group.items.map((item, i) => (
+        <a
+          href={`#${item.toLowerCase().replace(/[&\s]+/g, '-')}`}
+          class:list={[
+            "flex items-center gap-3 px-3.5 py-2 w-full font-body text-sm transition-all duration-200 hover:translate-x-1 sidebar-item",
+            item === activeCategory
+              ? "bg-gold-transparent text-gold font-medium"
+              : "text-text-secondary hover:text-gold"
+          ]}
+          style={`--delay: ${gi * 0.3 + (i + 1) * 0.03}s`}
+        >
+          {item === activeCategory && <span class="w-1 h-1 bg-gold rounded-full"></span>}
+          {item}
+        </a>
+      ))}
+
+      <div class="w-full h-px bg-border my-2"></div>
+      <div class="h-2"></div>
+    </>
+  ))}
+</aside>
+
+<style>
+  .sidebar-animate {
+    animation: sidebar-slide-in 0.5s ease-out forwards;
+  }
+
+  @keyframes sidebar-slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .sidebar-logo {
+    animation: sidebar-fade-in 0.6s ease-out 0.2s both;
+  }
+
+  .sidebar-item {
+    animation: sidebar-fade-in 0.4s ease-out var(--delay, 0s) both;
+  }
+
+  @keyframes sidebar-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
